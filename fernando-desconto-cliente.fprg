@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="fernando-desconto-cliente"/>
+        <attribute name="authors" value="fernando.sfelix"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-08-26 04:52:43 "/>
+        <attribute name="created" value="ZmVybmFuZG8uc2ZlbGl4O1NBTjA3MTc0NTlXMTEtMTsyMDI1LTA4LTI2OyIwNDoyMTo0OCAiOzM2MTU="/>
+        <attribute name="edited" value="ZmVybmFuZG8uc2ZlbGl4O1NBTjA3MTc0NTlXMTEtMTsyMDI1LTA4LTI2OyIwNDo1Mjo0MyAiOzI7MzcyMw=="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="nomeCliente" type="String" array="False" size=""/>
+            <declare name="idadeCliente" type="Integer" array="False" size=""/>
+            <declare name="valorCompra, totalPagar" type="Real" array="False" size=""/>
+            <output expression="&quot;Digite o nome do Cliente&quot;" newline="True"/>
+            <input variable="nomeCliente"/>
+            <output expression="&quot;Digite a idade do cliente&quot;" newline="True"/>
+            <input variable="idadeCliente"/>
+            <output expression="&quot;Qual o valor da compra do cliente&quot;" newline="True"/>
+            <input variable="valorCompra"/>
+            <assign variable="totalPagar" expression="valorCompra * 0.10"/>
+            <if expression="valorCompra &gt;= 1000">
+                <then>
+                    <if expression="idadeCliente &gt;= 65">
+                        <then>
+                            <assign variable="totalPagar" expression="valorCompra - totalPagar"/>
+                        </then>
+                        <else/>
+                    </if>
+                </then>
+                <else/>
+            </if>
+            <output expression="&quot;O cliente &quot; &amp;nomeCliente&amp; &quot; tem &quot; &amp;idadeCliente&amp; &quot; anos, ele comprou conosco um valor total de &quot; &amp; valorCompra&amp; &quot; R$ e pagar&#225; apenas &quot; &amp;totalPagar&amp; &quot; R$ ,ele recebeu 10% de desconto em suas compras!&quot;" newline="True"/>
+            <comment text="Criar um programa que receba o nome do cliente, a idade, e o valor de compras dele. Se o cliente tiver 65 anos ou mais dever&#225; receber um desconto&#10;de 10%, mas apenas se o valor das compras for maior ou igual a R$1000,00.&#10;No final o programa dever&#225; exibir o nome do cliente, a idade, o valor das compras dele e o valor total a pagar (subtra&#237;do poss&#237;vel desconto)."/>
+        </body>
+    </function>
+</flowgorithm>
